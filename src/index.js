@@ -7,6 +7,22 @@ const FRONTEND_CHOICES = ['react', 'vue', 'angular', 'svelte', 'vanilla'];
 const BACKEND_CHOICES = ['fastapi', 'flask', 'none'];
 const LANGUAGE_CHOICES = ['ts', 'js'];
 
+const MODEL_LOGO = `
+  ╔══════════════════════════════════════════════════════╗
+  ║  ┌────────────────────────────────────────────────┐  ║
+  ║  │   ██╗ ██╗   ██╗ ██╗      █████╗ ██████╗ ███████╗ │║
+  ║  │   ██║ ██║   ██║ ██║     ██╔══██╗██╔══██╗██╔════╝ │  ║
+  ║  │   ██║ ██║   ██║ ██║     ███████║██████╔╝███████╗ │  ║
+  ║  │   ██║ ╚██╗ ██╔╝ ██║     ██╔══██║██╔══██╗╚════██║ │  ║
+  ║  │   ██║  ╚████╔╝  ███████╗██║  ██║██████╔╝███████║ │  ║
+  ║  │   ╚═╝   ╚═══╝   ╚══════╝╚═╝  ╚═╝╚═════╝ ╚══════╝ │  ║
+  ║  │                                                │  ║
+  ║  │        ──●─────────▶ [ ▶ BRANCH ] ────●──      │  ║
+  ║  └────────────────────────────────────────────────┘  ║
+  ╚══════════════════════════════════════════════════════╝
+       INTERACTIVE VIDEO LABS  •  ivlabs-create
+`.trim();
+
 const HELP_TEXT = `
 Usage:
   ivlabs-create [project-name] [options]
@@ -40,6 +56,10 @@ function parseFlags(args) {
 
 export async function runCli(args) {
   const flags = parseFlags(args);
+
+  console.log('');
+  console.log(MODEL_LOGO);
+  console.log('');
 
   if (flags.help) {
     console.log(HELP_TEXT);
