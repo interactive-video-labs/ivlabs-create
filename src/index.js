@@ -7,11 +7,29 @@ const FRONTEND_CHOICES = ['react', 'vue', 'angular', 'svelte', 'vanilla'];
 const BACKEND_CHOICES = ['fastapi', 'flask', 'none'];
 const LANGUAGE_CHOICES = ['ts', 'js'];
 
+const HELP_TEXT = `
+Usage:
+  ivlabs-create [project-name] [options]
+  pnpm run ivlabs-create -- [project-name] [options]
+
+Options:
+  -h, --help                 Show this help message and exit
+  --frontend <framework>     Frontend setup: ${FRONTEND_CHOICES.join(', ')}
+  --lang <ts|js>             Frontend language: ts (default), js
+  --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
+  --skip-install             Skip installing frontend and backend dependencies
+
+Examples:
+  ivlabs-create my-lesson-app --frontend react --lang ts --backend fastapi
+  pnpm run ivlabs-create -- my-js-app --frontend vanilla --lang js --backend flask --skip-install
+`.trim();
+
 function parseFlags(args) {
   const flags = {};
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
-    if (arg === '--frontend' && args[i + 1]) flags.frontend = args[++i];
+    if (arg === '--help' || arg === '-h') flags.help = true;
+    else if (arg === '--frontend' && args[i + 1]) flags.frontend = args[++i];
     else if (arg === '--backend' && args[i + 1]) flags.backend = args[++i];
     else if (arg === '--lang' && args[i + 1]) flags.lang = args[++i];
     else if (arg === '--skip-install') flags.skipInstall = true;
@@ -22,6 +40,11 @@ function parseFlags(args) {
 
 export async function runCli(args) {
   const flags = parseFlags(args);
+
+  if (flags.help) {
+    console.log(HELP_TEXT);
+    return;
+  }
 
   const answers = await prompts(
     [
@@ -38,12 +61,6 @@ export async function runCli(args) {
         choices: FRONTEND_CHOICES.map((value) => ({ title: value, value })),
       },
       {
-        type: BACKEND_CHOICES.includes(flags.backend) ? null : 'select',
-        name: 'backend',
-        message: 'Choose a Python backend setup:',
-        choices: BACKEND_CHOICES.map((value) => ({ title: value, value })),
-      },
-      {
         type: LANGUAGE_CHOICES.includes(flags.lang) ? null : 'select',
         name: 'lang',
         message: 'Choose frontend language:',
@@ -51,6 +68,12 @@ export async function runCli(args) {
           { title: 'TypeScript (recommended)', value: 'ts' },
           { title: 'JavaScript', value: 'js' },
         ],
+      },
+      {
+        type: BACKEND_CHOICES.includes(flags.backend) ? null : 'select',
+        name: 'backend',
+        message: 'Choose a Python backend setup:',
+        choices: BACKEND_CHOICES.map((value) => ({ title: value, value })),
       },
     ],
     {
@@ -60,11 +83,11 @@ export async function runCli(args) {
     }
   );
 
-const config = {
+  const config = {
     projectName: flags.projectName || answers.projectName,
     frontend: FRONTEND_CHOICES.includes(flags.frontend) ? flags.frontend : answers.frontend,
-    backend: BACKEND_CHOICES.includes(flags.backend) ? flags.backend : answers.backend,
     lang: LANGUAGE_CHOICES.includes(flags.lang) ? flags.lang : answers.lang || 'ts',
+    backend: BACKEND_CHOICES.includes(flags.backend) ? flags.backend : answers.backend,
     skipInstall: Boolean(flags.skipInstall),
   };
 

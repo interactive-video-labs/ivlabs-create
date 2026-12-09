@@ -6,6 +6,9 @@
   "bin": {
     "ivlabs-create": "./bin/ivlabs-create.js"
   },
+  "scripts": {
+    "ivlabs-create": "node ./bin/ivlabs-create.js"
+  },
   "dependencies": {
     "prompts": "^2.4.2"
   },
