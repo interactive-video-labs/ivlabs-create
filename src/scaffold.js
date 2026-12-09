@@ -25,24 +25,25 @@ function copyDir(srcDir, destDir, replacements) {
   }
 }
 
-export function scaffoldProject(targetDir, { projectName, frontend, backend }) {
+export function scaffoldProject(targetDir, { projectName, frontend, backend, lang = 'ts' }) {
   const replacements = {
     __PROJECT_NAME__: projectName,
     __FRONTEND__: frontend,
     __BACKEND__: backend,
+    __LANG__: lang,
   };
 
   copyDir(path.join(TEMPLATES_DIR, 'base'), targetDir, replacements);
 
-  const frontendTemplate = fs.existsSync(path.join(TEMPLATES_DIR, 'frontend', frontend))
+  const frontendBase = fs.existsSync(path.join(TEMPLATES_DIR, 'frontend', frontend))
     ? frontend
     : 'vanilla';
 
-  copyDir(
-    path.join(TEMPLATES_DIR, 'frontend', frontendTemplate),
-    path.join(targetDir, 'frontend'),
-    replacements
-  );
+  const langDir = path.join(TEMPLATES_DIR, 'frontend', frontendBase, lang);
+  const fallbackLangDir = path.join(TEMPLATES_DIR, 'frontend', frontendBase, 'ts');
+  const resolvedFrontendDir = fs.existsSync(langDir) ? langDir : fallbackLangDir;
+
+  copyDir(resolvedFrontendDir, path.join(targetDir, 'frontend'), replacements);
 
   if (backend !== 'none') {
     copyDir(

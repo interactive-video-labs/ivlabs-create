@@ -4,7 +4,8 @@ import { scaffoldProject } from './scaffold.js';
 import { installDependencies } from './install.js';
 
 const FRONTEND_CHOICES = ['react', 'vue', 'angular', 'svelte', 'vanilla'];
-const BACKEND_CHOICES = ['fastapi','flask', 'none'];
+const BACKEND_CHOICES = ['fastapi', 'flask', 'none'];
+const LANGUAGE_CHOICES = ['ts', 'js'];
 
 function parseFlags(args) {
   const flags = {};
@@ -12,6 +13,7 @@ function parseFlags(args) {
     const arg = args[i];
     if (arg === '--frontend' && args[i + 1]) flags.frontend = args[++i];
     else if (arg === '--backend' && args[i + 1]) flags.backend = args[++i];
+    else if (arg === '--lang' && args[i + 1]) flags.lang = args[++i];
     else if (arg === '--skip-install') flags.skipInstall = true;
     else if (!arg.startsWith('--') && !flags.projectName) flags.projectName = arg;
   }
@@ -41,6 +43,15 @@ export async function runCli(args) {
         message: 'Choose a Python backend setup:',
         choices: BACKEND_CHOICES.map((value) => ({ title: value, value })),
       },
+      {
+        type: LANGUAGE_CHOICES.includes(flags.lang) ? null : 'select',
+        name: 'lang',
+        message: 'Choose frontend language:',
+        choices: [
+          { title: 'TypeScript (recommended)', value: 'ts' },
+          { title: 'JavaScript', value: 'js' },
+        ],
+      },
     ],
     {
       onCancel: () => {
@@ -49,10 +60,11 @@ export async function runCli(args) {
     }
   );
 
-  const config = {
+const config = {
     projectName: flags.projectName || answers.projectName,
     frontend: FRONTEND_CHOICES.includes(flags.frontend) ? flags.frontend : answers.frontend,
     backend: BACKEND_CHOICES.includes(flags.backend) ? flags.backend : answers.backend,
+    lang: LANGUAGE_CHOICES.includes(flags.lang) ? flags.lang : answers.lang || 'ts',
     skipInstall: Boolean(flags.skipInstall),
   };
 
