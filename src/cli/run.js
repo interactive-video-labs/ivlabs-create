@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { scaffoldProject } from '../scaffold/index.js';
-import { installDependencies } from '../install.js';
+import { installDependencies } from '../install/index.js';
 import { MODEL_LOGO, HELP_TEXT, CLI_VERSION } from '../config/index.js';
 import { parseFlags } from './args.js';
 import { resolveConfig } from './prompts.js';
