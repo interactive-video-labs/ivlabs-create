@@ -17,7 +17,10 @@ export function installFrontendDependencies(targetDir, { frontend, pm }) {
   if (!fs.existsSync(frontendDir)) return;
 
   const chosenPm = resolveFrontendPm(pm);
-  if (!chosenPm) return;
+  if (!chosenPm) {
+    console.warn('Skipping frontend dependency install: neither pnpm nor npm was found.');
+    return;
+  }
 
   const pkgs = ['@interactive-video-labs/core'];
   if (WRAPPER_PACKAGES[frontend]) {
@@ -29,5 +32,8 @@ export function installFrontendDependencies(targetDir, { frontend, pm }) {
       ? ['add', '--lockfile-dir', frontendDir, ...pkgs]
       : ['install', ...pkgs];
 
-  runCommand(chosenPm, args, frontendDir);
+  const ok = runCommand(chosenPm, args, frontendDir);
+  if (!ok) {
+    console.warn(`Frontend dependency installation via ${chosenPm} did not complete cleanly.`);
+  }
 }

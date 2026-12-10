@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { WRAPPER_PACKAGES } from '../config/index.js';
 
-export function writeFrontendPackageJson(frontendDir, { projectName, frontend, lang }) {
+export function writeFrontendPackageJson(frontendDir, { projectName, frontend, pm, lang, }) {
   fs.mkdirSync(frontendDir, { recursive: true });
 
   const dependencies = {
@@ -36,4 +36,12 @@ export function writeFrontendPackageJson(frontendDir, { projectName, frontend, l
     `${JSON.stringify(pkg, null, 2)}\n`,
     'utf8'
   );
+
+  if (pm === 'pnpm') {
+    fs.writeFileSync(
+      path.join(frontendDir, 'pnpm-workspace.yaml'),
+      'allowBuilds:\n  esbuild: true\n',
+      'utf8'
+    );
+  }
 }
