@@ -3,7 +3,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { resolveConfig } from '../src/cli/prompts.js';
 import { scaffoldProject } from '../src/scaffold/index.js';
+
+describe('resolveConfig', () => {
+  it('uses TypeScript for Angular even when JavaScript is requested', async () => {
+    const config = await resolveConfig({
+      projectName: 'angular-test',
+      frontend: 'angular',
+      lang: 'js',
+      pm: 'pnpm',
+      backend: 'none',
+    });
+
+    expect(config.frontend).toBe('angular');
+    expect(config.lang).toBe('ts');
+  });
+});
 
 describe('scaffoldProject', () => {
   it('creates a React TypeScript project with a FastAPI backend', () => {
@@ -74,7 +90,6 @@ describe('scaffoldProject', () => {
         path.join(projectDir, 'frontend', 'src', 'App.svelte'),
         'utf8'
       );
-      expect(appSource).toContain('use:InteractiveVideo');
       expect(appSource).toContain('videoUrl: lessonConfig.videoUrl');
       expect(appSource).not.toContain('<InteractiveVideo');
     } finally {

@@ -16,6 +16,7 @@ export async function resolveConfig(flags = {}) {
   const hasLang = LANGUAGE_CHOICES.includes(flags.lang);
   const hasPm = PACKAGE_MANAGER_CHOICES.includes(flags.pm);
   const hasBackend = BACKEND_CHOICES.includes(flags.backend);
+  const selectedFrontend = hasFrontend ? flags.frontend : undefined;
 
   const questions = [
     {
@@ -31,7 +32,8 @@ export async function resolveConfig(flags = {}) {
       choices: toChoices(FRONTEND_CHOICES),
     },
     {
-      type: hasLang ? null : 'select',
+      type: (previous) =>
+        hasLang || (selectedFrontend || previous) === 'angular' ? null : 'select',
       name: 'lang',
       message: 'Choose frontend language:',
       choices: [
@@ -59,10 +61,12 @@ export async function resolveConfig(flags = {}) {
     },
   });
 
+  const frontend = hasFrontend ? flags.frontend : answers.frontend || 'vanilla';
+
   return {
     projectName: flags.projectName || answers.projectName,
-    frontend: hasFrontend ? flags.frontend : answers.frontend || 'vanilla',
-    lang: hasLang ? flags.lang : answers.lang || 'ts',
+    frontend,
+    lang: frontend === 'angular' ? 'ts' : hasLang ? flags.lang : answers.lang || 'ts',
     pm: hasPm ? flags.pm : answers.pm || 'pnpm',
     backend: hasBackend ? flags.backend : answers.backend || 'none',
     skipInstall: Boolean(flags.skipInstall),
