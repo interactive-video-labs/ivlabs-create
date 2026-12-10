@@ -20,7 +20,8 @@ describe('scaffoldProject', () => {
 
       expect(fs.existsSync(path.join(projectDir, '.env.example'))).toBe(true);
       expect(fs.existsSync(path.join(projectDir, 'lesson.cues.json'))).toBe(true);
-      expect(fs.existsSync(path.join(projectDir, 'frontend', 'App.tsx'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'frontend', 'src', 'App.tsx'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'frontend', 'src', 'main.tsx'))).toBe(true);
       expect(fs.existsSync(path.join(projectDir, 'frontend', 'package.json'))).toBe(true);
       expect(fs.existsSync(path.join(projectDir, 'backend', 'main.py'))).toBe(true);
       expect(fs.existsSync(path.join(projectDir, 'backend', 'pyproject.toml'))).toBe(true);
@@ -29,6 +30,7 @@ describe('scaffoldProject', () => {
         fs.readFileSync(path.join(projectDir, 'frontend', 'package.json'), 'utf8')
       );
       expect(frontendPackage.name).toBe('test-lesson-frontend');
+      expect(frontendPackage.dependencies['@interactive-video-labs/core']).toBe('latest');
       expect(frontendPackage.dependencies['@interactive-video-labs/react']).toBe('latest');
       expect(frontendPackage.devDependencies.typescript).toBe('^5.7.0');
 
@@ -37,6 +39,20 @@ describe('scaffoldProject', () => {
         'utf8'
       );
       expect(backendManifest).toContain('interactive-video-labs-fastapi = "*"');
+
+      const appSource = fs.readFileSync(
+        path.join(projectDir, 'frontend', 'src', 'App.tsx'),
+        'utf8'
+      );
+      expect(appSource).toContain('export function App()');
+      expect(appSource).toContain('<IVLabsPlayer');
+
+      const backendSource = fs.readFileSync(
+        path.join(projectDir, 'backend', 'main.py'),
+        'utf8'
+      );
+      expect(backendSource).toContain('app = FastAPI(title="test-lesson Backend")');
+      expect(backendSource).toContain('@app.get("/health")');
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }

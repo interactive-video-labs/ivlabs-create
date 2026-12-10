@@ -1,29 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
+import { getBaseFiles } from '../templates/base.js';
+import { getFrontendFiles } from '../templates/frontend.js';
+import { getBackendFiles } from '../templates/backend.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const TEMPLATES_DIR = path.resolve(__dirname, '../templates');
-
-
-function copyDir(srcDir, destDir, replacements) {
-  if (!fs.existsSync(srcDir)) return;
-  fs.mkdirSync(destDir, { recursive: true });
-
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    const srcPath = path.join(srcDir, entry.name);
-    const destPath = path.join(destDir, entry.name);
-
-    if (entry.isDirectory()) {
-      copyDir(srcPath, destPath, replacements);
-    } else {
-      let content = fs.readFileSync(srcPath, 'utf8');
-      for (const [token, value] of Object.entries(replacements)) {
-        content = content.replaceAll(token, value);
-      }
-      fs.writeFileSync(destPath, content, 'utf8');
-    }
+function writeFilesMap(destDir, filesMap) {
+  if (!filesMap) return;
+  for (const [relPath, content] of Object.entries(filesMap)) {
+    const fullPath = path.join(destDir, relPath);
+    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+    fs.writeFileSync(fullPath, content, 'utf8');
   }
 }
 
@@ -92,31 +79,19 @@ build-backend = "poetry.core.masonry.api"
   fs.writeFileSync(path.join(backendDir, 'pyproject.toml'), toml, 'utf8');
 }
 
-export function scaffoldProject(targetDir, { projectName, frontend, backend, lang = 'ts' }) {
-  const replacements = {
-    __PROJECT_NAME__: projectName,
-    __FRONTEND__: frontend,
-    __BACKEND__: backend,
-    __LANG__: lang,
-  };
+export function scaffoldProject(targetDir, options) {
+  const { projectName, frontend, backend, lang = 'ts' } = options;
+  const normalized = { ...options, lang };
 
-  copyDir(path.join(TEMPLATES_DIR, 'base'), targetDir, replacements);
-
-  const frontendBase = fs.existsSync(path.join(TEMPLATES_DIR, 'frontend', frontend))
-    ? frontend
-    : 'vanilla';
-
-  const langDir = path.join(TEMPLATES_DIR, 'frontend', frontendBase, lang);
-  const fallbackLangDir = path.join(TEMPLATES_DIR, 'frontend', frontendBase, 'ts');
-  const resolvedFrontendDir = fs.existsSync(langDir) ? langDir : fallbackLangDir;
+  writeFilesMap(targetDir, getBaseFiles(normalized));
 
   const frontendDestDir = path.join(targetDir, 'frontend');
-  copyDir(resolvedFrontendDir, frontendDestDir, replacements);
+  writeFilesMap(frontendDestDir, getFrontendFiles(normalized));
   writeFrontendPackageJson(frontendDestDir, { projectName, frontend, lang });
 
   if (backend !== 'none') {
     const backendDestDir = path.join(targetDir, 'backend');
-    copyDir(path.join(TEMPLATES_DIR, 'backend', backend), backendDestDir, replacements);
+    writeFilesMap(backendDestDir, getBackendFiles(normalized));
     writeBackendPyprojectToml(backendDestDir, { projectName, backend });
   }
 }
