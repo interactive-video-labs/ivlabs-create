@@ -1,0 +1,19 @@
+{
+  "name": "ivlabs-create",
+  "version": "0.1.0",
+  "description": "CLI project scafolder for Interactive Video Labs applications",
+  "type": "module",
+  "bin": {
+    "ivlabs-create": "./bin/ivlabs-create.js"
+  },
+  "scripts": {
+    "ivlabs-create": "node ./bin/ivlabs-create.js"
+  },
+  "dependencies": {
+    "prompts": "^2.4.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
