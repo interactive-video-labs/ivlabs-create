@@ -7,7 +7,8 @@
     "ivlabs-create": "./bin/ivlabs-create.js"
   },
   "scripts": {
-    "ivlabs-create": "node ./bin/ivlabs-create.js"
+    "ivlabs-create": "node ./bin/ivlabs-create.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "prompts": "^2.4.2"
@@ -15,5 +16,8 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
 }

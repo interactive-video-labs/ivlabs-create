@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import { scaffoldProject } from '../src/scaffold.js';
+
+describe('scaffoldProject', () => {
+  it('creates a React TypeScript project with a FastAPI backend', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ivlabs-create-'));
+    const projectDir = path.join(tempDir, 'test-lesson');
+
+    try {
+      scaffoldProject(projectDir, {
+        projectName: 'test-lesson',
+        frontend: 'react',
+        lang: 'ts',
+        backend: 'fastapi',
+      });
+
+      expect(fs.existsSync(path.join(projectDir, '.env.example'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'lesson.cues.json'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'frontend', 'App.tsx'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'frontend', 'package.json'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'backend', 'main.py'))).toBe(true);
+      expect(fs.existsSync(path.join(projectDir, 'backend', 'pyproject.toml'))).toBe(true);
+
+      const frontendPackage = JSON.parse(
+        fs.readFileSync(path.join(projectDir, 'frontend', 'package.json'), 'utf8')
+      );
+      expect(frontendPackage.name).toBe('test-lesson-frontend');
+      expect(frontendPackage.dependencies['@interactive-video-labs/react']).toBe('latest');
+      expect(frontendPackage.devDependencies.typescript).toBe('^5.7.0');
+
+      const backendManifest = fs.readFileSync(
+        path.join(projectDir, 'backend', 'pyproject.toml'),
+        'utf8'
+      );
+      expect(backendManifest).toContain('interactive-video-labs-fastapi = "*"');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+});

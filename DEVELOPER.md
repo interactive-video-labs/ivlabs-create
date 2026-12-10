@@ -90,7 +90,15 @@ To add a backend choice:
 
 ## Validation
 
-The repository does not currently define an automated test script. Run the following smoke tests before submitting a change.
+Run the automated test suite:
+
+```bash
+pnpm test
+```
+
+The Vitest suite currently verifies React + FastAPI project scaffolding and generated manifests.
+
+Run the following additional smoke tests before submitting broader CLI or template changes.
 
 ### 1. CLI surface
 
