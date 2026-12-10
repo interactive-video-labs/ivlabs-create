@@ -2,44 +2,11 @@ import path from 'node:path';
 import prompts from 'prompts';
 import { scaffoldProject } from './scaffold.js';
 import { installDependencies } from './install.js';
-import { CLI_VERSION, FRONTEND_CHOICES, BACKEND_CHOICES, LANGUAGE_CHOICES, PACKAGE_MANAGER_CHOICES } from './config.js';
+import { MODEL_LOGO, HELP_TEXT, CLI_VERSION, FRONTEND_CHOICES, BACKEND_CHOICES, LANGUAGE_CHOICES, PACKAGE_MANAGER_CHOICES } from './config.js';
 
 
 
-const MODEL_LOGO = `
-  ╔═════════════════════════════════════════════════════════╗
-  ║  ┌──────────────────────────────────────────────────┐   ║
-  ║  │   ██╗ ██╗   ██╗ ██╗      █████╗ ██████╗ ███████╗ │   ║
-  ║  │   ██║ ██║   ██║ ██║     ██╔══██╗██╔══██╗██╔════╝ │   ║
-  ║  │   ██║ ██║   ██║ ██║     ███████║██████╔╝███████╗ │   ║
-  ║  │   ██║ ╚██╗ ██╔╝ ██║     ██╔══██║██╔══██╗╚════██║ │   ║
-  ║  │   ██║  ╚████╔╝  ███████╗██║  ██║██████╔╝███████║ │   ║
-  ║  │   ╚═╝   ╚═══╝   ╚══════╝╚═╝  ╚═╝╚═════╝ ╚══════╝ │   ║
-  ║  │                                                  │   ║
-  ║  │        ──●─────────▶ [ ▶ BRANCH ] ────●──       │   ║
-  ║  └──────────────────────────────────────────────────┘   ║
-  ╚═════════════════════════════════════════════════════════╝
-       INTERACTIVE VIDEO LABS  •  ivlabs-create
-`.trim();
 
-const HELP_TEXT = `
-Usage:
-  ivlabs-create [project-name] [options]
-  pnpm run ivlabs-create -- [project-name] [options]
-
-Options:
-  -h, --help                 Show this help message and exit
-  -v, --version              Show the CLI version and exit
-  --frontend <framework>     Frontend setup: ${FRONTEND_CHOICES.join(', ')}
-  --lang <ts|js>             Frontend language: ts (default), js
-  --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
-  --pm <manager>             Node package manager: ${PACKAGE_MANAGER_CHOICES.join(', ')}
-  --skip-install             Skip installing frontend and backend dependencies
-
-Examples:
-  ivlabs-create my-lesson-app --frontend react --lang ts --backend fastapi
-  pnpm run ivlabs-create -- my-js-app --frontend vanilla --lang js --backend flask --skip-install
-`.trim();
 
 function parseFlags(args) {
   const flags = {};
@@ -118,7 +85,7 @@ export async function runCli(args) {
     }
   );
 
-const config = {
+  const config = {
     projectName: flags.projectName || answers.projectName,
     frontend: FRONTEND_CHOICES.includes(flags.frontend) ? flags.frontend : answers.frontend,
     lang: LANGUAGE_CHOICES.includes(flags.lang) ? flags.lang : answers.lang || 'ts',
