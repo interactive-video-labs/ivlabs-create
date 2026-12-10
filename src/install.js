@@ -1,42 +1,45 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { hasCommand, runCommand } from './exec.js';
+import { PACKAGE_MANAGER_CHOICES, WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
 
-const WRAPPER_PACKAGES = {
-  react: '@interactive-video-labs/react',
-  vue: '@interactive-video-labs/vue',
-  angular: '@interactive-video-labs/angular',
-  svelte: '@interactive-video-labs/svelte',
-};
+function resolveFrontendPm(pm) {
+  const preferred = PACKAGE_MANAGER_CHOICES.includes(pm) ? pm : 'pnpm';
+  const fallback = preferred === 'pnpm' ? 'npm' : 'pnpm';
 
-function hasCommand(cmd) {
-  const res = spawnSync(cmd, ['--version'], { stdio: 'ignore' });
-  return res.status === 0;
+  if (hasCommand(preferred)) return preferred;
+  if (hasCommand(fallback)) return fallback;
+  return null;
 }
 
-export function installDependencies(targetDir, { frontend, backend }) {
+export function installDependencies(targetDir, { frontend, backend, pm }) {
   const frontendDir = path.join(targetDir, 'frontend');
   if (fs.existsSync(frontendDir)) {
-    const pm = hasCommand('pnpm') ? 'pnpm' : 'npm';
-    const pkgs = ['@interactive-video-labs/core'];
-    if (WRAPPER_PACKAGES[frontend]) {
-      pkgs.push(WRAPPER_PACKAGES[frontend]);
+    const chosenPm = resolveFrontendPm(pm);
+
+    if (chosenPm) {
+      const pkgs = ['@interactive-video-labs/core'];
+      if (WRAPPER_PACKAGES[frontend]) {
+        pkgs.push(WRAPPER_PACKAGES[frontend]);
+      }
+
+      const args =
+        chosenPm === 'pnpm'
+          ? ['add', '--lockfile-dir', frontendDir, ...pkgs]
+          : ['install', ...pkgs];
+
+      runCommand(chosenPm, args, frontendDir);
     }
-    const args = pm === 'pnpm' ? ['add', ...pkgs] : ['install', ...pkgs];
-    spawnSync(pm, args, { cwd: frontendDir, stdio: 'inherit' });
   }
 
-const backendDir = path.join(targetDir, 'backend');
-  if (backend !== 'none' && fs.existsSync(backendDir)) {
-    const pipCmd = hasCommand('pip3') ? 'pip3' : 'pip';
-    const backendPkgs =
-      backend === 'flask'
-        ? ['flask', 'interactive-video-labs-core','interactive-video-labs-flask']
-        : ['fastapi', 'uvicorn', 'interactive-video-labs-core', 'interactive-video-labs-fastapi'];
-
-    spawnSync(pipCmd, ['install', ...backendPkgs], {
-      cwd: backendDir,
-      stdio: 'inherit',
-    });
+  const backendDir = path.join(targetDir, 'backend');
+  const backendPkgs = BACKEND_PACKAGES[backend];
+  if (backend !== 'none' && backendPkgs && fs.existsSync(backendDir)) {
+    if (fs.existsSync(path.join(backendDir, 'pyproject.toml')) && hasCommand('poetry')) {
+      runCommand('poetry', ['install', '--no-root'], backendDir);
+    } else {
+      const pipCmd = hasCommand('pip3') ? 'pip3' : 'pip';
+      runCommand(pipCmd, ['install', ...backendPkgs], backendDir);
+    }
   }
 }

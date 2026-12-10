@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = path.resolve(__dirname, '../templates');
+
 
 function copyDir(srcDir, destDir, replacements) {
   if (!fs.existsSync(srcDir)) return;
@@ -25,6 +27,71 @@ function copyDir(srcDir, destDir, replacements) {
   }
 }
 
+function writeFrontendPackageJson(frontendDir, { projectName, frontend, lang }) {
+  fs.mkdirSync(frontendDir, { recursive: true });
+
+  const dependencies = {
+    '@interactive-video-labs/core': 'latest',
+  };
+
+  if (WRAPPER_PACKAGES[frontend]) {
+    dependencies[WRAPPER_PACKAGES[frontend]] = 'latest';
+  }
+
+  const pkg = {
+    name: `${projectName}-frontend`,
+    version: '0.1.0',
+    private: true,
+    type: 'module',
+    scripts: {
+      dev: 'vite',
+      build: lang === 'ts' ? 'tsc --noEmit && vite build' : 'vite build',
+    },
+    dependencies,
+  };
+
+  if (lang === 'ts') {
+    pkg.devDependencies = {
+      typescript: '^5.7.0',
+    };
+  }
+
+  fs.writeFileSync(
+    path.join(frontendDir, 'package.json'),
+    `${JSON.stringify(pkg, null, 2)}\n`,
+    'utf8'
+  );
+}
+
+function writeBackendPyprojectToml(backendDir, { projectName, backend }) {
+  const deps = BACKEND_PACKAGES[backend];
+  if (!deps) return;
+
+  fs.mkdirSync(backendDir, { recursive: true });
+
+  const poetryDeps = [
+    'python = "^3.10"',
+    ...deps.map((pkg) => `${pkg} = "*"`),
+  ].join('\n');
+
+  const toml = `[tool.poetry]
+name = "${projectName}-backend"
+version = "0.1.0"
+description = "Backend service for ${projectName}"
+authors = ["Developer <dev@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+${poetryDeps}
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+`;
+
+  fs.writeFileSync(path.join(backendDir, 'pyproject.toml'), toml, 'utf8');
+}
+
 export function scaffoldProject(targetDir, { projectName, frontend, backend, lang = 'ts' }) {
   const replacements = {
     __PROJECT_NAME__: projectName,
@@ -43,13 +110,13 @@ export function scaffoldProject(targetDir, { projectName, frontend, backend, lan
   const fallbackLangDir = path.join(TEMPLATES_DIR, 'frontend', frontendBase, 'ts');
   const resolvedFrontendDir = fs.existsSync(langDir) ? langDir : fallbackLangDir;
 
-  copyDir(resolvedFrontendDir, path.join(targetDir, 'frontend'), replacements);
+  const frontendDestDir = path.join(targetDir, 'frontend');
+  copyDir(resolvedFrontendDir, frontendDestDir, replacements);
+  writeFrontendPackageJson(frontendDestDir, { projectName, frontend, lang });
 
   if (backend !== 'none') {
-    copyDir(
-      path.join(TEMPLATES_DIR, 'backend', backend),
-      path.join(targetDir, 'backend'),
-      replacements
-    );
+    const backendDestDir = path.join(targetDir, 'backend');
+    copyDir(path.join(TEMPLATES_DIR, 'backend', backend), backendDestDir, replacements);
+    writeBackendPyprojectToml(backendDestDir, { projectName, backend });
   }
 }

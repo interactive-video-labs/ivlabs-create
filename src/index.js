@@ -2,10 +2,9 @@ import path from 'node:path';
 import prompts from 'prompts';
 import { scaffoldProject } from './scaffold.js';
 import { installDependencies } from './install.js';
+import { CLI_VERSION, FRONTEND_CHOICES, BACKEND_CHOICES, LANGUAGE_CHOICES, PACKAGE_MANAGER_CHOICES } from './config.js';
 
-const FRONTEND_CHOICES = ['react', 'vue', 'angular', 'svelte', 'vanilla'];
-const BACKEND_CHOICES = ['fastapi', 'flask', 'none'];
-const LANGUAGE_CHOICES = ['ts', 'js'];
+
 
 const MODEL_LOGO = `
   ╔═════════════════════════════════════════════════════════╗
@@ -30,6 +29,7 @@ Usage:
 
 Options:
   -h, --help                 Show this help message and exit
+  -v, --version              Show the CLI version and exit
   --frontend <framework>     Frontend setup: ${FRONTEND_CHOICES.join(', ')}
   --lang <ts|js>             Frontend language: ts (default), js
   --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
@@ -45,9 +45,11 @@ function parseFlags(args) {
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
     if (arg === '--help' || arg === '-h') flags.help = true;
+    else if (arg === '--version' || arg === '-v') flags.version = true;
     else if (arg === '--frontend' && args[i + 1]) flags.frontend = args[++i];
     else if (arg === '--backend' && args[i + 1]) flags.backend = args[++i];
     else if (arg === '--lang' && args[i + 1]) flags.lang = args[++i];
+    else if (arg === '--pm' && args[i + 1]) flags.pm = args[++i];
     else if (arg === '--skip-install') flags.skipInstall = true;
     else if (!arg.startsWith('--') && !flags.projectName) flags.projectName = arg;
   }
@@ -56,10 +58,16 @@ function parseFlags(args) {
 
 export async function runCli(args) {
   const flags = parseFlags(args);
+  if (flags.version) {
+    console.log(CLI_VERSION);
+    return;
+  }
 
   console.log('');
   console.log(MODEL_LOGO);
   console.log('');
+
+
 
   if (flags.help) {
     console.log(HELP_TEXT);
@@ -90,6 +98,12 @@ export async function runCli(args) {
         ],
       },
       {
+        type: PACKAGE_MANAGER_CHOICES.includes(flags.pm) ? null : 'select',
+        name: 'pm',
+        message: 'Choose a Node package manager:',
+        choices: PACKAGE_MANAGER_CHOICES.map((value) => ({ title: value, value })),
+      },
+      {
         type: BACKEND_CHOICES.includes(flags.backend) ? null : 'select',
         name: 'backend',
         message: 'Choose a Python backend setup:',
@@ -103,10 +117,11 @@ export async function runCli(args) {
     }
   );
 
-  const config = {
+const config = {
     projectName: flags.projectName || answers.projectName,
     frontend: FRONTEND_CHOICES.includes(flags.frontend) ? flags.frontend : answers.frontend,
     lang: LANGUAGE_CHOICES.includes(flags.lang) ? flags.lang : answers.lang || 'ts',
+    pm: PACKAGE_MANAGER_CHOICES.includes(flags.pm) ? flags.pm : answers.pm || 'pnpm',
     backend: BACKEND_CHOICES.includes(flags.backend) ? flags.backend : answers.backend,
     skipInstall: Boolean(flags.skipInstall),
   };
