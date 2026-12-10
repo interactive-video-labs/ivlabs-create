@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { BACKEND_PACKAGES } from '../config/index.js';
+
+export function writeBackendPyprojectToml(backendDir, { projectName, backend }) {
+  const deps = BACKEND_PACKAGES[backend];
+  if (!deps) return;
+
+  fs.mkdirSync(backendDir, { recursive: true });
+
+  const poetryDeps = [
+    'python = "^3.10"',
+    ...deps.map((pkg) => `${pkg} = "*"`),
+  ].join('\n');
+
+  const toml = `[tool.poetry]
+name = "${projectName}-backend"
+version = "0.1.0"
+description = "Backend service for ${projectName}"
+authors = ["Developer <dev@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+${poetryDeps}
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+`;
+
+  fs.writeFileSync(path.join(backendDir, 'pyproject.toml'), toml, 'utf8');
+}
