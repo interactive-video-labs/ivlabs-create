@@ -1,6 +1,7 @@
 import { getEnvFile } from './env.js';
 import { getCuesFile } from './cues.js';
 import { getReadmeFile } from './readme.js';
+import { getGitignoreFile } from './gitignore.js';
 
 export function getBaseFiles({
   projectName,
@@ -15,5 +16,6 @@ export function getBaseFiles({
     '.env.example': getEnvFile(ctx),
     'lesson.cues.json': getCuesFile(ctx),
     'README.md': getReadmeFile(ctx),
+    '.gitignore': getGitignoreFile(ctx),
   };
 }
