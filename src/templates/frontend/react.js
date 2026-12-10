@@ -1,13 +1,13 @@
 export function getReactFiles({ projectName, isTs, apiBaseUrl }) {
   const compExt = isTs ? 'tsx' : 'jsx';
   const tsTypeDecl = isTs
-    ? `\ndeclare module '../lesson.cues.json' {\n  const lessonConfig: {\n    videoUrl: string;\n    cues: unknown[];\n  };\n  export default lessonConfig;\n}\n`
+    ? `\ndeclare module '../../lesson.cues.json' {\n  const lessonConfig: {\n    videoUrl: string;\n    cues: unknown[];\n  };\n  export default lessonConfig;\n}\n`
     : '';
 
   const appCode = `import { useMemo } from 'react';
 import { LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
-import { IVLabsPlayer } from '@interactive-video-labs/react';
-import lessonConfig from '../lesson.cues.json';
+import { InteractiveVideo } from '@interactive-video-labs/react';
+import lessonConfig from '../../lesson.cues.json';  
 ${tsTypeDecl}
 export function App() {
   const decisionAdapter = useMemo(() => new LocalStorageDecisionAdapter(), []);
@@ -17,7 +17,7 @@ export function App() {
     <main>
       <h1>${projectName}</h1>
       {apiBaseUrl ? <p>Backend: {apiBaseUrl}</p> : null}
-      <IVLabsPlayer
+      <InteractiveVideo
         videoUrl={lessonConfig.videoUrl}
         cues={lessonConfig.cues}
         decisionAdapter={decisionAdapter}
