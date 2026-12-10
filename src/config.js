@@ -1,6 +1,4 @@
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 
@@ -67,7 +65,3 @@ Examples:
   pnpm run ivlabs-create -- my-js-app --frontend vanilla --lang js --backend flask --skip-install
 `.trim();
 
-
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const TEMPLATES_DIR = path.resolve(__dirname, '../templates');
