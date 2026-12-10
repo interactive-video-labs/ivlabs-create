@@ -1,7 +1,7 @@
 # ivlabs-create
 
 <p align="center">
-  <img src="https://interactive-video-labs.github.io/assets/logo.svg" width="200px" alt="Interactive Video Labs Logo" />
+  <img src="https://interactive-video-labs.github.io/assets/logo.svg" width="200" alt="Interactive Video Labs logo">
 </p>
 <p align="center">
   <img src="https://img.shields.io/npm/v/ivlabs-create" alt="NPM Version" />
@@ -29,52 +29,48 @@
 
 `ivlabs-create` is an interactive project scaffolder for building Interactive Video Labs applications. It generates a frontend, an optional Python backend, cue metadata, environment defaults, and framework-specific package configuration from one set of CLI choices.
 
-## Features
+## Highlights
 
-- Interactive prompts or flag-driven setup
-- React, Vue, Angular, Svelte, or vanilla JavaScript frontend choices
-- TypeScript or JavaScript frontend source
-- Optional FastAPI or Flask backend
-- `pnpm` or `npm` frontend dependency installation
-- Poetry-based backend installation with an automatic pip fallback
-- Dynamic `frontend/package.json` and `backend/pyproject.toml` generation
-- Cross-platform process execution for Windows, macOS, and Linux
-- Lockfile handling scoped to the generated `frontend/` directory
+- Interactive prompts or fully flag-driven setup
+- React, Vue, Angular, Svelte, and vanilla JavaScript frontends
+- TypeScript and JavaScript support (`Angular` always uses TypeScript)
+- Optional FastAPI or Flask backends
+- `pnpm` and `npm` package manager support
+- Poetry-first backend installation with a pip fallback
+- Shared base files for environment variables and lesson cues
+- Cross-platform command execution
+- Dependency installs scoped to the generated project
+- Environment diagnostics through `--doctor`
 
 ## Requirements
 
-- Node.js 18 or newer
-- Node package manager: `pnpm` or `npm`
-- Python 3.10 or newer for generated backend projects
-- Poetry or pip for backend dependency installation
+| Tool | Requirement |
+| --- | --- |
+| Node.js | 18 or newer |
+| Package manager | `pnpm` or `npm` |
+| Python | 3.10 or newer for generated Python backends |
+| Backend installer | Poetry or `pip`/`pip3` |
 
-Poetry is preferred for FastAPI and Flask projects. If Poetry is unavailable, the CLI falls back to `pip` or `pip3`.
+The CLI checks Node.js, package managers, Python, Poetry, and pip and reports missing or available tools.
 
 ## Installation
 
-Run the CLI without adding it to a project:
+Run the latest package without a global installation:
 
 ```bash
 npx ivlabs-create
 ```
 
-You can also install it globally:
+Install the CLI globally:
 
 ```bash
 npm install --global ivlabs-create
 ivlabs-create
 ```
 
-For local development of this repository:
-
-```bash
-pnpm install
-pnpm run ivlabs-create
-```
-
 ## Quick Start
 
-Interactive mode:
+Interactive setup:
 
 ```bash
 ivlabs-create
@@ -84,11 +80,21 @@ The CLI prompts for:
 
 - Project directory name
 - Frontend framework
-- Frontend language
+- Frontend language, when the framework supports JavaScript
 - Node package manager
 - Python backend
 
-## CLI Usage
+Create a project entirely from flags:
+
+```bash
+ivlabs-create my-lesson-app \
+  --frontend react \
+  --lang ts \
+  --backend fastapi \
+  --pm pnpm
+```
+
+## CLI Reference
 
 ```text
 ivlabs-create [project-name] [options]
@@ -96,77 +102,83 @@ ivlabs-create [project-name] [options]
 
 | Option | Values | Description |
 | --- | --- | --- |
-| `--frontend` | `react`, `vue`, `angular`, `svelte`, `vanilla` | Choose the frontend setup |
-| `--lang` | `ts`, `js` | Choose the frontend language; `ts` is the default |
-| `--backend` | `fastapi`, `flask`, `none` | Choose the optional Python backend |
-| `--pm` | `pnpm`, `npm` | Choose the Node package manager |
-| `--skip-install` | — | Skip frontend and backend dependency installation |
-| `-h`, `--help` | — | Show CLI help |
-| `-v`, `--version` | — | Show the CLI version |
+| `--frontend` | `react`, `vue`, `angular`, `svelte`, `vanilla` | Select the frontend framework |
+| `--lang` | `ts`, `js` | Select the frontend language; Angular always uses TypeScript |
+| `--backend` | `fastapi`, `flask`, `none` | Select the Python backend, or omit it |
+| `--pm` | `pnpm`, `npm` | Select the Node package manager |
+| `--skip-install` | - | Generate files without installing dependencies |
+| `--force` | - | Allow writing into an existing non-empty target directory |
+| `--doctor` | - | Check the local Node, Python, package manager, Poetry, and pip tools |
+| `-h`, `--help` | - | Show CLI help |
+| `-v`, `--version` | - | Show the CLI version |
 
 ### Examples
 
-Create a React and FastAPI project:
+React with FastAPI:
 
 ```bash
 ivlabs-create my-lesson-app --frontend react --lang ts --backend fastapi --pm pnpm
 ```
 
-Create a JavaScript vanilla frontend with no backend:
+Vue with JavaScript and no backend:
 
 ```bash
-ivlabs-create my-player --frontend vanilla --lang js --backend none --pm npm
+ivlabs-create my-player --frontend vue --lang js --backend none --pm npm
 ```
 
-Generate files without installing dependencies:
+Svelte using no dependency installation:
 
 ```bash
-ivlabs-create my-lesson-app --frontend vue --lang ts --backend flask --skip-install
+ivlabs-create my-lesson --frontend svelte --lang ts --backend flask --skip-install
 ```
 
-Show CLI help or version:
+Overwrite files in an existing directory:
 
 ```bash
-ivlabs-create --help
-ivlabs-create --version
+ivlabs-create my-lesson-app --frontend vanilla --lang js --backend none --force
 ```
 
-## Generated Project Structure
+Check the environment:
+
+```bash
+ivlabs-create --doctor
+```
+
+Running `ivlabs-create` with no project name starts interactive mode. If an argument is invalid or the target directory is not empty, the CLI exits with an error unless `--force` is supplied.
+
+## Generated Project
 
 ```text
 my-lesson-app/
 ├── .env.example
+├── .gitignore
+├── .editorconfig
 ├── lesson.cues.json
+├── README.md
 ├── frontend/
+│   ├── index.html
 │   ├── package.json
-│   ├── App.tsx
-│   └── ...
-└── backend/              # Present only for fastapi or flask
+│   ├── src/
+│   └── vite.config.*
+└── backend/                 # Only when FastAPI or Flask is selected
     ├── pyproject.toml
     └── main.py or app.py
 ```
 
-After scaffolding, configure and run the generated project according to its selected frontend and backend setup:
+Start a generated project:
 
 ```bash
 cd my-lesson-app
 cp .env.example .env
+cd frontend
+pnpm run dev
 ```
 
-## Generated Configuration
+The generated frontend package includes Vite and the framework-specific runtime dependencies. The generated backend manifest uses Python `^3.10` and the packages for the selected backend.
 
-### Frontend package manifest
+### Frontend packages
 
-`frontend/package.json` is generated from the selected framework and language. It includes:
-
-- `@interactive-video-labs/core`
-- The matching framework wrapper, where applicable
-- Vite development and build scripts
-- TypeScript tooling for TypeScript projects
-
-Framework wrapper packages:
-
-| Frontend | npm package |
+| Frontend | Interactive Video Labs wrapper |
 | --- | --- |
 | React | `@interactive-video-labs/react` |
 | Vue | `@interactive-video-labs/vue` |
@@ -174,14 +186,24 @@ Framework wrapper packages:
 | Svelte | `@interactive-video-labs/svelte` |
 | Vanilla | No wrapper package |
 
-### Backend package manifest
+Every frontend includes `@interactive-video-labs/core`.
 
-Selecting FastAPI or Flask generates `backend/pyproject.toml` with Python and backend dependencies, including the relevant Interactive Video Labs packages.
+### Backend packages
 
-| Backend | Main packages |
+| Backend | Packages |
 | --- | --- |
 | FastAPI | `fastapi`, `uvicorn`, `interactive-video-labs-core`, `interactive-video-labs-fastapi` |
 | Flask | `flask`, `interactive-video-labs-core`, `interactive-video-labs-flask` |
+
+## Dependency Installation
+
+Unless `--skip-install` is set:
+
+- The CLI uses the selected `pnpm` or `npm` command when available, and falls back to the other manager.
+- Frontend commands run in the generated `frontend/` directory.
+- For pnpm, the lockfile directory is scoped to `frontend/`.
+- Backend installation prefers Poetry and runs `poetry install --no-root` in `backend/`.
+- If Poetry is unavailable, the CLI attempts `pip3 install` or `pip install` in `backend/`.
 
 ## Ecosystem
 
@@ -190,36 +212,47 @@ Selecting FastAPI or Flask generates `backend/pyproject.toml` with Python and ba
 - [Vue wrapper](https://www.npmjs.com/package/@interactive-video-labs/vue)
 - [Angular wrapper](https://www.npmjs.com/package/@interactive-video-labs/angular)
 - [Svelte wrapper](https://www.npmjs.com/package/@interactive-video-labs/svelte)
-- [lesson-uploader](https://github.com/interactive-video-labs/lesson-uploader) - Admin interface for lesson uploads and cue configuration
-- [example-lessons](https://github.com/interactive-video-labs/example-lessons) - Sample media and cue metadata
-- [docs](https://github.com/interactive-video-labs/docs) - Architecture guides and API references
 
-## Repository Structure
+## Development
 
-```text
-bin/                    Published CLI entry point
-src/
-  index.js              CLI prompts and flag parsing
-  config.js             Choices and ecosystem package mappings
-  scaffold.js           Project generation and manifest creation
-  install.js            Frontend and backend installation
-  exec.js               Cross-platform command execution
-templates/
-  base/                 Shared environment and cue files
-  frontend/             Framework and language templates
-  backend/              FastAPI and Flask templates
+Clone and set up the repository:
+
+```bash
+git clone https://github.com/interactive-video-labs/ivlabs-create.git
+cd ivlabs-create
+pnpm install
 ```
+
+Run the CLI from source:
+
+```bash
+pnpm run ivlabs-create
+```
+
+Build the distributable package:
+
+```bash
+pnpm build
+```
+
+Run the tests:
+
+```bash
+pnpm test
+```
+
+The build creates `dist/` and validates the copied JavaScript files with `node --check`. The published executable points to `dist/bin/ivlabs-create.js`.
+
+See [DEVELOPER.md](DEVELOPER.md) for the source layout, implementation details, and smoke-test checklist.
 
 ## Contributing
 
-See [DEVELOPER.md](DEVELOPER.md) for setup, repository conventions, and a manual smoke-test checklist.
-
-Please follow the repository [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and keep changes focused.
+Contributions are welcome. Please read [DEVELOPER.md](DEVELOPER.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), keep changes focused, and add or update tests for behavior changes.
 
 ## Security
 
-Security reports should be submitted privately through the GitHub security advisory form linked in [SECURITY.md](SECURITY.md). Do not disclose sensitive proof-of-concept details in a public issue before maintainers have coordinated a response.
+Report vulnerabilities privately according to [SECURITY.md](SECURITY.md). Do not publish a sensitive proof of concept in a public issue before the maintainers coordinate a response.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
