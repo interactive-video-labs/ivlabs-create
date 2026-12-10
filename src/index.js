@@ -33,6 +33,7 @@ Options:
   --frontend <framework>     Frontend setup: ${FRONTEND_CHOICES.join(', ')}
   --lang <ts|js>             Frontend language: ts (default), js
   --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
+  --pm <manager>             Node package manager: ${PACKAGE_MANAGER_CHOICES.join(', ')}
   --skip-install             Skip installing frontend and backend dependencies
 
 Examples:
