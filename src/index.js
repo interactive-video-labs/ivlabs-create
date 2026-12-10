@@ -14,6 +14,7 @@ function parseFlags(args) {
     const arg = args[i];
     if (arg === '--help' || arg === '-h') flags.help = true;
     else if (arg === '--version' || arg === '-v') flags.version = true;
+    else if (arg === '--force') flags.force = true;
     else if (arg === '--frontend' && args[i + 1]) flags.frontend = args[++i];
     else if (arg === '--backend' && args[i + 1]) flags.backend = args[++i];
     else if (arg === '--lang' && args[i + 1]) flags.lang = args[++i];
@@ -92,6 +93,7 @@ export async function runCli(args) {
     pm: PACKAGE_MANAGER_CHOICES.includes(flags.pm) ? flags.pm : answers.pm || 'pnpm',
     backend: BACKEND_CHOICES.includes(flags.backend) ? flags.backend : answers.backend,
     skipInstall: Boolean(flags.skipInstall),
+    force: Boolean(flags.force),
   };
 
   const targetDir = path.resolve(process.cwd(), config.projectName);

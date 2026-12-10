@@ -21,6 +21,8 @@ export const MODEL_LOGO = `
        INTERACTIVE VIDEO LABS  •  ivlabs-create
 `.trim();
 
+
+
 export const HELP_TEXT = `
 Usage:
   ivlabs-create [project-name] [options]
@@ -34,9 +36,9 @@ Options:
   --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
   --pm <manager>             Node package manager: ${PACKAGE_MANAGER_CHOICES.join(', ')}
   --skip-install             Skip installing frontend and backend dependencies
+  --force                    Overwrite files if the target directory is not empty
 
 Examples:
   ivlabs-create my-lesson-app --frontend react --lang ts --backend fastapi
-  pnpm run ivlabs-create -- my-js-app --frontend vanilla --lang js --backend flask --skip-install
+  pnpm run ivlabs-create -- my-js-app --frontend vanilla --lang js --backend flask --skip-install --force
 `.trim();
-
