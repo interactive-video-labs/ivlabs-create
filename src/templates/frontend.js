@@ -1,4 +1,4 @@
-import { WRAPPER_PACKAGES } from '../src/config.js';
+import { WRAPPER_PACKAGES } from '../config.js';
 
 function getApiConfigSnippet(backend, lang) {
   const apiUrl = backend !== 'none' ? 'http://localhost:8000/ivl' : '';

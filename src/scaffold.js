@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
-import { getBaseFiles } from '../templates/base.js';
-import { getFrontendFiles } from '../templates/frontend.js';
-import { getBackendFiles } from '../templates/backend.js';
+import { getBaseFiles } from './templates/base.js';
+import { getFrontendFiles } from './templates/frontend.js';
+import { getBackendFiles } from './templates/backend.js';
 
 function writeFilesMap(destDir, filesMap) {
   if (!filesMap) return;

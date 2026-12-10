@@ -44,7 +44,7 @@ function addBannerAndCheck(directory) {
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-for (const directory of ['bin', 'src', 'templates']) {
+for (const directory of ['bin', 'src']) {
   fs.cpSync(path.join(rootDir, directory), path.join(distDir, directory), {
     recursive: true,
   });
