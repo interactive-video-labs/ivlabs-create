@@ -1,5 +1,32 @@
 # ivlabs-create
 
+<p align="center">
+  <img src="https://interactive-video-labs.github.io/assets/logo.svg" width="200px" alt="Interactive Video Labs Logo" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/npm/v/ivlabs-create" alt="NPM Version" />
+  <img src="https://img.shields.io/npm/l/ivlabs-create" alt="NPM License" />
+  <img src="https://img.shields.io/npm/d18m/ivlabs-create?style=flat-square" alt="NPM Downloads" />
+  <a href="https://github.com/interactive-video-labs/ivlabs-create/actions">
+    <img src="https://github.com/interactive-video-labs/ivlabs-create/actions/workflows/release.yml/badge.svg" alt="Build Status" />
+  </a>
+  <a href="CODE_OF_CONDUCT.md">
+    <img src="https://img.shields.io/badge/code_of_conduct-enforced-blue.svg" alt="Code of Conduct Enforced" />
+  </a>
+  <a href="SECURITY.md">
+    <img src="https://img.shields.io/badge/security-policy-blue.svg" alt="Security Policy" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/ivlabs-create/stargazers">
+    <img src="https://img.shields.io/github/stars/interactive-video-labs/ivlabs-create?style=social" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/ivlabs-create/issues">
+    <img src="https://img.shields.io/github/issues/interactive-video-labs/ivlabs-create" alt="Open Issues" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/ivlabs-create/commits">
+    <img src="https://img.shields.io/github/last-commit/interactive-video-labs/ivlabs-create" alt="Last Commit" />
+  </a>
+</p>
+
 `ivlabs-create` is an interactive project scaffolder for building Interactive Video Labs applications. It generates a frontend, an optional Python backend, cue metadata, environment defaults, and framework-specific package configuration from one set of CLI choices.
 
 ## Features
