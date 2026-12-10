@@ -32,7 +32,7 @@ Options:
   -h, --help                 Show this help message and exit
   -v, --version              Show the CLI version and exit
   --frontend <framework>     Frontend setup: ${FRONTEND_CHOICES.join(', ')}
-  --lang <ts|js>             Frontend language: ts (default), js
+  --lang <ts|js>             Frontend language: ts (default), js (Angular uses ts)
   --backend <framework>      Backend setup: ${BACKEND_CHOICES.join(', ')}
   --pm <manager>             Node package manager: ${PACKAGE_MANAGER_CHOICES.join(', ')}
   --skip-install             Skip installing frontend and backend dependencies

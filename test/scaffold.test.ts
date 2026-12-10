@@ -3,7 +3,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { resolveConfig } from '../src/cli/prompts.js';
 import { scaffoldProject } from '../src/scaffold/index.js';
+
+describe('resolveConfig', () => {
+  it('uses TypeScript for Angular even when JavaScript is requested', async () => {
+    const config = await resolveConfig({
+      projectName: 'angular-test',
+      frontend: 'angular',
+      lang: 'js',
+      pm: 'pnpm',
+      backend: 'none',
+    });
+
+    expect(config.frontend).toBe('angular');
+    expect(config.lang).toBe('ts');
+  });
+});
 
 describe('scaffoldProject', () => {
   it('creates a React TypeScript project with a FastAPI backend', () => {
@@ -45,7 +61,7 @@ describe('scaffoldProject', () => {
         'utf8'
       );
       expect(appSource).toContain('export function App()');
-      expect(appSource).toContain('<IVLabsPlayer');
+      expect(appSource).toContain('<InteractiveVideo');
 
       const backendSource = fs.readFileSync(
         path.join(projectDir, 'backend', 'main.py'),
@@ -53,6 +69,29 @@ describe('scaffoldProject', () => {
       );
       expect(backendSource).toContain('app = FastAPI(title="test-lesson Backend")');
       expect(backendSource).toContain('@app.get("/health")');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('uses the Svelte InteractiveVideo package as an action', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ivlabs-create-'));
+    const projectDir = path.join(tempDir, 'test-svelte');
+
+    try {
+      scaffoldProject(projectDir, {
+        projectName: 'test-svelte',
+        frontend: 'svelte',
+        lang: 'ts',
+        backend: 'none',
+      });
+
+      const appSource = fs.readFileSync(
+        path.join(projectDir, 'frontend', 'src', 'App.svelte'),
+        'utf8'
+      );
+      expect(appSource).toContain('videoUrl: lessonConfig.videoUrl');
+      expect(appSource).not.toContain('<InteractiveVideo');
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
