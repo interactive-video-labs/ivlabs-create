@@ -45,7 +45,7 @@ describe('scaffoldProject', () => {
         'utf8'
       );
       expect(appSource).toContain('export function App()');
-      expect(appSource).toContain('<IVLabsPlayer');
+      expect(appSource).toContain('<InteractiveVideo');
 
       const backendSource = fs.readFileSync(
         path.join(projectDir, 'backend', 'main.py'),
@@ -53,6 +53,30 @@ describe('scaffoldProject', () => {
       );
       expect(backendSource).toContain('app = FastAPI(title="test-lesson Backend")');
       expect(backendSource).toContain('@app.get("/health")');
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('uses the Svelte InteractiveVideo package as an action', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ivlabs-create-'));
+    const projectDir = path.join(tempDir, 'test-svelte');
+
+    try {
+      scaffoldProject(projectDir, {
+        projectName: 'test-svelte',
+        frontend: 'svelte',
+        lang: 'ts',
+        backend: 'none',
+      });
+
+      const appSource = fs.readFileSync(
+        path.join(projectDir, 'frontend', 'src', 'App.svelte'),
+        'utf8'
+      );
+      expect(appSource).toContain('use:InteractiveVideo');
+      expect(appSource).toContain('videoUrl: lessonConfig.videoUrl');
+      expect(appSource).not.toContain('<InteractiveVideo');
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }

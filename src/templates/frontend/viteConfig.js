@@ -1,5 +1,5 @@
 export function getViteConfig({ frontend, lang = 'ts' }) {
-  const ext = lang === 'ts' ? 'ts' : 'js';
+  const ext = lang === 'js' ? 'js' : 'ts';
   const imports = ["import { defineConfig } from 'vite';"];
   const plugins = [];
 
