@@ -90,6 +90,14 @@ To add a backend choice:
 
 ## Validation
 
+Validate the package build:
+
+```bash
+pnpm build
+```
+
+The build command creates `dist/` with the CLI, runtime source, templates, and package metadata. It adds the package banner to the distributed JavaScript files and checks their syntax. The npm package executable points to `dist/bin/ivlabs-create.js`.
+
 Run the automated test suite:
 
 ```bash

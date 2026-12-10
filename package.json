@@ -4,11 +4,32 @@
   "description": "CLI project scafolder for Interactive Video Labs applications",
   "type": "module",
   "bin": {
-    "ivlabs-create": "./bin/ivlabs-create.js"
+    "ivlabs-create": "./dist/bin/ivlabs-create.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "ivlabs-create": "node ./bin/ivlabs-create.js",
+    "build": "node ./scripts/build.js",
     "test": "vitest run"
+  },
+  "keywords": [
+    "interactive-video",
+    "video-engine",
+    "typescript",
+    "framework-agnostic",
+    "education",
+    "state-machine"
+  ],
+  "author": "Taj",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/interactive-video-labs/ivlabs-create.git"
+  },
+  "homepage": "https://github.com/interactive-video-labs/ivlabs-create#readme",
+  "bugs": {
+    "url": "https://github.com/interactive-video-labs/ivlabs-create/issues"
   },
   "dependencies": {
     "prompts": "^2.4.2"
