@@ -3,8 +3,8 @@ export function getVueFiles({ projectName, isTs, ext, apiBaseUrl }) {
 
     const vueCode = `<script setup${scriptLangAttr}>
 import { LocalStorageDecisionAdapter } from '@interactive-video-labs/core';
-import '@interactive-video-labs/vue';
-import lessonConfig from '../lesson.cues.json';
+import InteractiveVideo from '@interactive-video-labs/vue';
+import lessonConfig from '../../lesson.cues.json';
 
 const decisionAdapter = new LocalStorageDecisionAdapter();
 const apiBaseUrl = ${JSON.stringify(apiBaseUrl)};
@@ -14,7 +14,7 @@ const apiBaseUrl = ${JSON.stringify(apiBaseUrl)};
   <main>
     <h1>${projectName}</h1>
     <p v-if="apiBaseUrl">Backend: {{ apiBaseUrl }}</p>
-    <ivlabs-player
+    <InteractiveVideo
       :video-url="lessonConfig.videoUrl"
       :cues="lessonConfig.cues"
       :decision-adapter="decisionAdapter"
