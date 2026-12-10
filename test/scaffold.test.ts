@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { scaffoldProject } from '../src/scaffold.js';
+import { scaffoldProject } from '../src/scaffold/index.js';
 
 describe('scaffoldProject', () => {
   it('creates a React TypeScript project with a FastAPI backend', () => {
