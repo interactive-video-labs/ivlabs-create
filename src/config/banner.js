@@ -37,6 +37,7 @@ Options:
   --pm <manager>             Node package manager: ${PACKAGE_MANAGER_CHOICES.join(', ')}
   --skip-install             Skip installing frontend and backend dependencies
   --force                    Overwrite files if the target directory is not empty
+  --doctor                   Check local Node, package manager, and Python tooling
 
 Examples:
   ivlabs-create my-lesson-app --frontend react --lang ts --backend fastapi
