@@ -28,7 +28,7 @@ function addBannerAndCheck(directory) {
     }
     if (!entry.isFile() || !entry.name.endsWith('.js')) continue;
 
-    const source = fs.readFileSync(filePath, 'utf8');
+    const source = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
     const output = source.startsWith('#!')
       ? `${source.slice(0, source.indexOf('\n') + 1)}${banner.js}${source.slice(source.indexOf('\n') + 1)}`
       : `${banner.js}${source}`;
