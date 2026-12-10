@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
+import { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config/index.js';
 import { getBaseFiles, getFrontendFiles, getBackendFiles } from './templates/index.js';
 
 

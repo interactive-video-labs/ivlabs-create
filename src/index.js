@@ -2,7 +2,7 @@ import path from 'node:path';
 import prompts from 'prompts';
 import { scaffoldProject } from './scaffold.js';
 import { installDependencies } from './install.js';
-import { MODEL_LOGO, HELP_TEXT, CLI_VERSION, FRONTEND_CHOICES, BACKEND_CHOICES, LANGUAGE_CHOICES, PACKAGE_MANAGER_CHOICES } from './config.js';
+import { MODEL_LOGO, HELP_TEXT, CLI_VERSION, FRONTEND_CHOICES, BACKEND_CHOICES, LANGUAGE_CHOICES, PACKAGE_MANAGER_CHOICES } from './config/index.js';
 
 
 

@@ -1,4 +1,4 @@
-import { WRAPPER_PACKAGES } from '../../config.js';
+import { WRAPPER_PACKAGES } from '../../config/index.js';
 import { getReactFiles } from './react.js';
 import { getVueFiles } from './vue.js';
 import { getAngularFiles } from './angular.js';

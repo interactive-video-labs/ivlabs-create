@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { hasCommand, runCommand } from './exec.js';
-import { PACKAGE_MANAGER_CHOICES, WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config.js';
+import { PACKAGE_MANAGER_CHOICES, WRAPPER_PACKAGES, BACKEND_PACKAGES } from './config/index.js';
 
 function resolveFrontendPm(pm) {
   const preferred = PACKAGE_MANAGER_CHOICES.includes(pm) ? pm : 'pnpm';
