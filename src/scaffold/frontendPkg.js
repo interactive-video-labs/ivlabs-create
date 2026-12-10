@@ -19,6 +19,14 @@ const FRAMEWORK_RUNTIME_DEPS = {
   svelte: {
     svelte: '^5.0.0',
   },
+  angular: {
+    '@angular/core': '^19.0.0',
+    '@angular/common': '^19.0.0',
+    '@angular/platform-browser': '^19.0.0',
+    '@angular/compiler': '^19.0.0',
+    rxjs: '^7.8.0',
+    'zone.js': '^0.15.0',
+  },
 };
 
 const FRAMEWORK_TS_TYPES = {
