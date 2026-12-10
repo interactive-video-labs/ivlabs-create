@@ -1,0 +1,5 @@
+import { getBaseFiles } from './base/index.js';
+import { getFrontendFiles } from './frontend/index.js';
+import { getBackendFiles } from './backend/index.js';
+
+export { getBaseFiles, getFrontendFiles, getBackendFiles };
