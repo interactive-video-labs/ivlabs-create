@@ -30,14 +30,14 @@ const { frontend, backend, pm, lang = 'ts', force = false } = options;
 
   const frontendDestDir = path.join(resolvedTargetDir, 'frontend');
   writeFilesMap(frontendDestDir, getFrontendFiles(normalized), createdFiles);
-  writeFrontendPackageJson(frontendDestDir, { projectName, frontend, pm, lang });
+  writeFrontendPackageJson(frontendDestDir, normalized);
   createdFiles.push(path.relative(process.cwd(), path.join(frontendDestDir, 'package.json')));
 
   if (backend !== 'none') {
     const backendDestDir = path.join(resolvedTargetDir, 'backend');
     writeFilesMap(backendDestDir, getBackendFiles(normalized), createdFiles);
     writeFilesMap(backendDestDir, getDbFiles(normalized), createdFiles);
-    writeBackendPyprojectToml(backendDestDir, { projectName, backend });
+    writeBackendPyprojectToml(backendDestDir, normalized);
     createdFiles.push(path.relative(process.cwd(), path.join(backendDestDir, 'pyproject.toml')));
   }
 
