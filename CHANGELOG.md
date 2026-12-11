@@ -1,3 +1,15 @@
+## v0.1.4 2026-12-10
+
+### Added
+
+- add runner.js and integrate getRunnerFile and getRootPkgFile into base file generation
+- update README.md for clarity and consistency in project features and installation instructions
+
+### Changed
+
+- Merge pull request #13 from taj54/main
+- main' into main
+
 ## v0.1.3 2026-12-10
 
 ### Added
