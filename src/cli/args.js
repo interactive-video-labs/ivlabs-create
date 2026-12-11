@@ -3,6 +3,7 @@ import {
   BACKEND_CHOICES,
   LANGUAGE_CHOICES,
   PACKAGE_MANAGER_CHOICES,
+  DB_CHOICES,
 } from '../config/index.js';
 
 const VALUE_FLAGS = {
@@ -10,6 +11,7 @@ const VALUE_FLAGS = {
   '--backend': { key: 'backend', choices: BACKEND_CHOICES },
   '--lang': { key: 'lang', choices: LANGUAGE_CHOICES },
   '--pm': { key: 'pm', choices: PACKAGE_MANAGER_CHOICES },
+  '--db': { key: 'db', choices: DB_CHOICES },
 };
 
 const BOOLEAN_FLAGS = {
