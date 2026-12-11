@@ -4,6 +4,7 @@ import {
   BACKEND_CHOICES,
   LANGUAGE_CHOICES,
   PACKAGE_MANAGER_CHOICES,
+  DB_CHOICES,
 } from '../config/index.js';
 
 function toChoices(values) {
@@ -17,6 +18,7 @@ export async function resolveConfig(flags = {}) {
   const hasPm = PACKAGE_MANAGER_CHOICES.includes(flags.pm);
   const hasBackend = BACKEND_CHOICES.includes(flags.backend);
   const selectedFrontend = hasFrontend ? flags.frontend : undefined;
+  const hasDb = DB_CHOICES.includes(flags.db);
 
   const questions = [
     {
@@ -53,6 +55,16 @@ export async function resolveConfig(flags = {}) {
       message: 'Choose a Python backend setup:',
       choices: toChoices(BACKEND_CHOICES),
     },
+    {
+      type: (_prev, values) => {
+        if (hasDb) return null;
+        const selectedBackend = hasBackend ? flags.backend : values.backend;
+        return selectedBackend && selectedBackend !== 'none' ? 'select' : null;
+      },
+      name: 'db',
+      message: 'Choose a database:',
+      choices: toChoices(DB_CHOICES),
+    }
   ];
 
   const answers = await prompts(questions, {
@@ -69,6 +81,7 @@ export async function resolveConfig(flags = {}) {
     lang: frontend === 'angular' ? 'ts' : hasLang ? flags.lang : answers.lang || 'ts',
     pm: hasPm ? flags.pm : answers.pm || 'pnpm',
     backend: hasBackend ? flags.backend : answers.backend || 'none',
+    db: hasDb ? flags.db : answers.db || 'none',
     skipInstall: Boolean(flags.skipInstall),
     force: Boolean(flags.force),
   };

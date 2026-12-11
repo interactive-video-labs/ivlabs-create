@@ -18,3 +18,8 @@ export const BACKEND_PACKAGES = {
     'interactive-video-labs-flask',
   ],
 };
+
+export const DB_PACKAGES = {
+  sqlite: ['sqlalchemy', 'aiosqlite'],
+  postgres: ['sqlalchemy', 'asyncpg'],
+};
