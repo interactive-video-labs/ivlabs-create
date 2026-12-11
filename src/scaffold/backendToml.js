@@ -1,11 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BACKEND_PACKAGES } from '../config/index.js';
+import { BACKEND_PACKAGES,DB_PACKAGES } from '../config/index.js';
 
-const DB_PACKAGES = {
-  sqlite: ['sqlalchemy', 'aiosqlite'],
-  postgres: ['sqlalchemy', 'asyncpg'],
-};
 
 export function writeBackendPyprojectToml(backendDir, { projectName, backend, db = 'sqlite' }) {
   const deps = BACKEND_PACKAGES[backend];
