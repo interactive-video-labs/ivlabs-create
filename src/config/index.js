@@ -7,5 +7,5 @@ export {
   DB_CHOICES,
   DEFAULT_DB_URLS
 } from './choices.js';
-export { WRAPPER_PACKAGES, BACKEND_PACKAGES } from './packages.js';
+export { WRAPPER_PACKAGES, BACKEND_PACKAGES, DB_PACKAGES } from './packages.js';
 export { MODEL_LOGO, HELP_TEXT } from './banner.js';
