@@ -1,7 +1,7 @@
 # ivlabs-create
 
 <p align="center">
-  <img src="https://interactive-video-labs.github.io/assets/logo.svg" width="200" alt="Interactive Video Labs logo">
+  <img src="https://interactive-video-labs.github.io/img/logo.svg" width="200" alt="Interactive Video Labs logo">
 </p>
 <p align="center">
   <img src="https://img.shields.io/npm/v/ivlabs-create" alt="NPM Version" />
