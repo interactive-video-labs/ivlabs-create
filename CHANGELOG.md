@@ -1,3 +1,26 @@
+## v0.1.5 2026-12-12
+
+### Added
+
+- include DB_PACKAGES in exports for enhanced database configuration
+- integrate DB_PACKAGES into backend TOML generation for improved database support
+- enhance backend TOML generation with database support and refactor options handling
+- add database support with SQLite and PostgreSQL options
+- simplify test workflow name and remove coverage collection
+
+### Changed
+
+- Merge pull request #17 from taj54/main
+- Merge pull request #16 from taj54/main
+- add contribution file
+- Merge pull request #15 from taj54/main
+- main' into main
+- //github.com/taj54/ivlabs-create
+
+### Fixed
+
+- update logo image URL in README
+
 ## v0.1.4 2026-12-10
 
 ### Added
